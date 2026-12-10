@@ -278,9 +278,47 @@ section,.process{padding:42px 0}
 .timeline{padding-left:30px}.timeline .rail{left:5px}.job::before{left:-30px}.job{padding:24px 0}
 .contact h2{font-size:clamp(42px,12vw,70px)}
 }
+
+/* ===== v2: living network + code touches ===== */
+body::before{opacity:.35}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+.marquee,.process-pin{background:transparent}
+.role-line{font-family:var(--mono);font-size:clamp(14px,1.3vw,16px);color:#9AA4AF;margin:-14px 0 30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role-str{color:#E6EBF0}
+.caret{display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--lime);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pc-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:-28px 0 28px}
+.pc-cmd{font-family:var(--mono);font-size:14px;color:#C4CBD3;background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pc-count{color:var(--muted)}
+.pc-filter{display:flex;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px;font-family:var(--mono);font-size:12px;background:rgba(10,14,19,.6)}
+.pc-filter button{background:none;border:0;color:var(--muted);padding:8px 14px;border-radius:99px;cursor:pointer;font:inherit;letter-spacing:.04em;text-transform:uppercase}
+.pc-filter button.on{background:var(--lime);color:var(--ink)}
+.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.project-card{position:relative;display:flex;flex-direction:column;padding:0 0 26px;background:linear-gradient(160deg,rgba(24,33,41,.92),rgba(13,18,24,.92));backdrop-filter:blur(3px)}
+.project-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(200,255,61,.13),transparent 60%)}
+.project-card:hover::before{opacity:1}
+.project-card>*:not(.pc-bar){margin-left:clamp(20px,2.4vw,28px);margin-right:clamp(20px,2.4vw,28px)}
+.project-card h3{font-size:24px;margin-top:20px;margin-bottom:10px}
+.project-card p{font-size:16px;flex:1}
+.project-card a{align-self:flex-start;font-family:var(--mono);font-size:13px;letter-spacing:.03em;margin-top:18px}
+.project-card a:hover{text-decoration:underline}
+.pc-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(8,11,15,.55);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.pc-bar i{width:9px;height:9px;border-radius:50%;background:#2E3843}
+.pc-bar i:first-child{background:#FF5F57}.pc-bar i:nth-child(2){background:#FEBC2E}.pc-bar i:nth-child(3){background:#28C840}
+.pc-bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pc-new{margin-left:auto;background:var(--lime);color:var(--ink);font-weight:500;font-size:10px;padding:2px 7px;border-radius:5px;letter-spacing:.06em}
+.pc-stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.pc-stack span{font-family:var(--mono);font-size:11px;color:#AFC6A0;border:1px solid #2C3A2A;background:rgba(200,255,61,.05);padding:3px 8px;border-radius:6px}
+.project-card[hidden]{display:none}
+h2 .mono::before{content:"// ";color:var(--lime)}
+.sec-head h2>.mono::before{content:"// ";color:var(--lime)}
+@media(max-width:1080px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.project-grid{grid-template-columns:1fr}.pc-toolbar{margin-top:0}.role-line{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.caret{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="net" aria-hidden="true"></canvas>
 <div id="progress"></div>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -313,6 +351,7 @@ section,.process{padding:42px 0}
         <span class="line"><span data-i18n="h1b">click <em class="lime" style="font-style:normal">count.</em></span></span>
       </h1>
       <p class="lead" data-i18n="lead">Senior Digital Analytics & Tracking Specialist. I design measurement plans, build GA4 and Google Tag Manager implementations, and turn messy data into dashboards that decision-makers actually trust.</p>
+      <p class="role-line" aria-live="off"><span class="lime">const</span> role <span class="lime">=</span> <span class="role-str">"<span id="typed">digital_analytics</span><span class="caret"></span>"</span>;</p>
       <div class="hero-ctas">
         <a class="btn btn-lime" href="#contact" data-i18n="cta1">Let's talk →</a>
         <a class="btn btn-ghost" href="#experience" data-i18n="cta2">See experience</a>
@@ -337,55 +376,105 @@ section,.process{padding:42px 0}
 </div>
 
 <section id="lab"><div class="wrap"><div class="sec-head"><h2><span class="mono" style="display:block;margin-bottom:18px">LIVE LAB / 01</span><span data-i18n="lab_title">Every click tells a story.</span></h2><p data-i18n="lab_desc">Try a local event simulation. No purchase or external analytics request is made.</p></div><div class="lab"><div class="lab-panel"><span class="mono lime">INTERACTIVE / GA4 + GTM</span><h3 data-i18n="lab_action">Trigger an event.</h3><p data-i18n="lab_explain">Explore structured event payloads in real time.</p><div class="lab-actions"><button type="button" data-demo="generate_lead">generate_lead</button><button type="button" data-demo="purchase">purchase</button><button type="button" data-demo="whatsapp_click">whatsapp_click</button><button type="button" data-demo="schedule_meeting">schedule_meeting</button></div></div><div class="lab-panel"><span class="mono">SANDBOX / dataLayer.js</span><pre class="lab-output" id="lab-output" aria-live="polite">dataLayer.push({ event: "demo_ready" });</pre></div></div></div></section>
-<section id="projects" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2><span class="mono" style="display:block;margin-bottom:18px">SELECTED WORK / 02</span><span data-i18n="projects_title">Beyond the dashboard.</span></h2><p data-i18n="projects_desc">Digital products connecting technology, marketing and business.</p></div><div class="project-grid">
-<article class="project-card">
+<section id="projects" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2><span class="mono" style="display:block;margin-bottom:18px">SELECTED WORK / 02</span><span data-i18n="projects_title">Beyond the dashboard.</span></h2><p data-i18n="projects_desc">Products and websites I designed, coded and shipped end to end with AI-assisted development, from idea to deploy, always with measurement built in.</p></div>
+<div class="pc-toolbar"><code class="pc-cmd"><span class="lime">$</span> ls ./projects <span class="pc-count">--count 14</span><span class="caret"></span></code><div class="pc-filter" role="group" aria-label="Filter projects"><button type="button" class="on" aria-pressed="true" data-f="all" data-i18n="f_all">All</button><button type="button" aria-pressed="false" data-f="product" data-i18n="f_product">Products</button><button type="button" aria-pressed="false" data-f="site" data-i18n="f_site">Websites</button></div></div>
+<div class="project-grid">
+<article class="project-card rv" data-cat="product">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>scoutly.pro</span></div>
   <h3>Scoutly.pro</h3>
-  <p data-i18n="work_scout">Local business discovery and sales intelligence.</p>
+  <p data-i18n="work_scout">Local business discovery and sales intelligence: find prospects, qualify them and start the conversation.</p>
+  <div class="pc-stack"><span>SaaS</span><span>Sales intelligence</span><span>Lead gen</span></div>
   <a href="https://scoutly.pro/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
 </article>
-<article class="project-card">
-  <h3>Avalia NFC / StaffRank</h3>
-  <p data-i18n="work_nfc">Customers rate their service by tapping an NFC tag.</p>
-  <a href="https://staffrank.vercel.app/demo/avaliar?o=nfc" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
-</article>
-<article class="project-card">
+<article class="project-card rv d1" data-cat="product">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>datatrustaudit-xi.vercel.app</span></div>
   <h3>Data Trust Audit</h3>
-  <p data-i18n="work_audit">Website tracking and digital presence auditing.</p>
+  <p data-i18n="work_audit">Website tracking and digital presence auditing: checks tags, pixels and consent before the data reaches a dashboard.</p>
+  <div class="pc-stack"><span>GA4</span><span>GTM</span><span>Consent</span><span>QA</span></div>
   <a href="https://datatrustaudit-xi.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
 </article>
-<article class="project-card">
+<article class="project-card rv d2" data-cat="product">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>exchangeknowledge.vercel.app</span><b class="pc-new">NEW</b></div>
+  <h3>ExchangeKnowledge</h3>
+  <p data-i18n="work_xk">Skill-swap platform: teach what you know, learn what you want from other people. No subscription, you only pay when you find a match.</p>
+  <div class="pc-stack"><span>Marketplace</span><span>Matching</span><span>AI-built</span></div>
+  <a href="https://exchangeknowledge.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
+</article>
+<article class="project-card rv" data-cat="product">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>encontre-jp.vercel.app</span><b class="pc-new">NEW</b></div>
+  <h3>Encontre JP</h3>
+  <p data-i18n="work_jp">Directory of products and services from the Brazilian community in Japan, searchable by category, name and prefecture. Installable as an app.</p>
+  <div class="pc-stack"><span>React</span><span>Supabase</span><span>PWA</span></div>
+  <a href="https://encontre-jp.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
+</article>
+<article class="project-card rv d1" data-cat="product">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>nomadtours.vercel.app</span><b class="pc-new">NEW</b></div>
+  <h3>NomadTours</h3>
+  <p data-i18n="work_nomad">Booking site for adventure trips in the Serra do Mar: live price calculator, Pix QR code generated in the browser and the receipt handed off to WhatsApp.</p>
+  <div class="pc-stack"><span>Pix BR Code</span><span>Checkout</span><span>WhatsApp</span></div>
+  <a href="https://nomadtours.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
+</article>
+<article class="project-card rv d2" data-cat="site">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>magazinedasfabricas.com</span></div>
   <h3>Magazine das Fábricas</h3>
   <p data-i18n="work_magazine">Retail website for Magazine das Fábricas.</p>
+  <div class="pc-stack"><span>E-commerce</span><span>Retail</span></div>
   <a href="https://magazinedasfabricas.com/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
 </article>
-<article class="project-card">
+<article class="project-card rv" data-cat="site">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>parquedasflores.life</span></div>
   <h3>Parque das Flores</h3>
-  <p data-i18n="work_parque">Landing page for people interested in residential lots.</p>
+  <p data-i18n="work_parque">Lead-capture landing page for people interested in residential lots.</p>
+  <div class="pc-stack"><span>Landing page</span><span>Leads</span></div>
   <a href="https://parquedasflores.life/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
 </article>
-<article class="project-card">
+<article class="project-card rv d1" data-cat="site">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>principe-dos-paes-demo.vercel.app</span><b class="pc-new">NEW</b></div>
+  <h3>Príncipe dos Pães</h3>
+  <p data-i18n="work_principe">Neighbourhood bakery site in Santo André: product showcase and one tap to a Google Maps route.</p>
+  <div class="pc-stack"><span>Local business</span><span>Maps</span></div>
+  <a href="https://principe-dos-paes-demo.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
+</article>
+<article class="project-card rv d2" data-cat="site">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>cardapio-bar-cyber.vercel.app</span><b class="pc-new">NEW</b></div>
+  <h3>Cardápio Bar Cyber</h3>
+  <p data-i18n="work_bar">Cyberpunk-style digital menu for a bar, made to open from a QR code on the table.</p>
+  <div class="pc-stack"><span>QR menu</span><span>Mobile-first</span></div>
+  <a href="https://cardapio-bar-cyber.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
+</article>
+<article class="project-card rv" data-cat="site">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>inglesemvergonha.vercel.app</span></div>
   <h3>Inglês em Vergonha</h3>
   <p data-i18n="work_ingles">Website for the Inglês em Vergonha language teaching project.</p>
+  <div class="pc-stack"><span>Education</span></div>
   <a href="https://inglesemvergonha.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
 </article>
-<article class="project-card">
+<article class="project-card rv d1" data-cat="site">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>curso-placa-nfc.vercel.app</span></div>
   <h3>Curso Placa NFC</h3>
   <p data-i18n="work_curso">Course website on using NFC review stands.</p>
+  <div class="pc-stack"><span>Course</span><span>NFC</span></div>
   <a href="https://curso-placa-nfc.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
 </article>
-<article class="project-card">
+<article class="project-card rv d2" data-cat="site">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>shotapoquetilico.vercel.app</span></div>
   <h3>Shot Apoquetílico</h3>
   <p data-i18n="work_shot">Website for the Shot Apoquetílico project.</p>
+  <div class="pc-stack"><span>Brand site</span></div>
   <a href="https://shotapoquetilico.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="visit_project">Explore project ↗</a>
 </article>
-<article class="project-card">
+<article class="project-card rv" data-cat="demo">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>/projetos/gregtur</span></div>
   <h3>Gregtur</h3>
   <p data-i18n="work_greg">Interactive tour demo for planning a day in São Paulo.</p>
+  <div class="pc-stack"><span>Interactive demo</span></div>
   <a href="/projetos/gregtur/" target="_blank" rel="noopener noreferrer" data-i18n="tour_demo">Try the demo ↗</a>
 </article>
-<article class="project-card">
+<article class="project-card rv d1" data-cat="site">
+  <div class="pc-bar" aria-hidden="true"><i></i><i></i><i></i><span>linktr.ee/tresorperfumaria</span></div>
   <h3>Trésor Perfumaria</h3>
   <p data-i18n="work_tresor">Web project for the perfume retailer. The link opens the brand’s Linktree.</p>
+  <div class="pc-stack"><span>Retail</span></div>
   <a href="https://linktr.ee/tresorperfumaria" target="_blank" rel="noopener noreferrer" data-i18n="brand_links">Open Linktree ↗</a>
 </article>
 </div></div></section><section id="about">
@@ -525,7 +614,7 @@ section,.process{padding:42px 0}
   <div class="wrap">
     <div class="mono rv" style="margin-bottom:28px">06 — <span data-i18n="nav_contact">Contact</span></div>
     <h2 class="rv"><span data-i18n="c_h1">Let's measure</span><br><span class="lime" data-i18n="c_h2">what matters.</span></h2>
-    <p class="lead rv d1" data-i18n="c_p">Hiring for digital analytics, tracking or marketing data? I'm available for full-time roles and consulting projects.</p>
+    <p class="lead rv d1" data-i18n="c_p">Hiring for digital analytics, tracking, marketing data, applied AI or pre-sales? I'm available for full-time roles and consulting projects.</p>
     <a class="btn btn-lime rv d2" href="mailto:digitalfistpower@gmail.com?subject=Opportunity%20for%20Aglemon" data-i18n="c_btn">Send me an email →</a>
     <div class="contact-grid">
       <a class="c-card rv" href="mailto:digitalfistpower@gmail.com"><span class="mono">E-mail</span><b>digitalfistpower@gmail.com</b></a>
@@ -592,18 +681,26 @@ const PT = {
 };
 Object.assign(PT,{nav_projects:"Projetos",console_label:"FLUXO DE EVENTOS / SIMULADO",lab_title:"Cada clique conta uma história.",lab_desc:"Teste uma simulação local de eventos. Nenhuma compra ou requisição externa de analytics é realizada.",lab_action:"Dispare um evento.",lab_explain:"Explore parâmetros estruturados em tempo real.",projects_title:"Além dos dashboards.",projects_desc:"Produtos digitais que conectam tecnologia, marketing e negócios.",project1:"Prospecção de empresas locais e inteligência comercial.",project2:"Tecnologia por aproximação para feedback e avaliações de clientes.",project3:"Auditoria de tracking e presença digital de sites.",project4:"Experiências digitais responsivas e automação empresarial.",visit_project:"Explorar projeto ↗"});
 Object.assign(PT, {
-  "work_scout": "Prospecção de empresas locais e inteligência comercial.",
-  "work_nfc": "O cliente aproxima o celular da placa NFC para avaliar o atendimento.",
-  "work_audit": "Auditoria de tracking e presença digital de sites.",
+  "work_scout": "Prospecção de empresas locais e inteligência comercial: encontrar, qualificar e abordar clientes.",
+  "work_audit": "Auditoria de tracking e presença digital: confere tags, pixels e consentimento antes de o dado chegar ao dashboard.",
+  "work_xk": "Plataforma de troca de conhecimento: ensine o que você sabe e aprenda o que quer com outras pessoas. Sem mensalidade, paga só quando encontra alguém.",
+  "work_jp": "Guia de produtos e serviços da comunidade brasileira no Japão, com busca por categoria, nome e província. Instala no celular como app.",
+  "work_nomad": "Site de reservas de expedições na Serra do Mar: cálculo do valor na hora, QR Code Pix gerado no navegador e comprovante direto no WhatsApp.",
   "work_magazine": "Site de varejo da Magazine das Fábricas.",
-  "work_parque": "Landing page para quem procura um lote no Parque das Flores.",
+  "work_parque": "Landing page de captação de leads para quem procura um lote no Parque das Flores.",
+  "work_principe": "Site de padaria de bairro em Santo André: vitrine dos produtos e rota no Google Maps em um toque.",
+  "work_bar": "Cardápio digital com estética cyberpunk para bar, feito para abrir pelo QR Code na mesa.",
   "work_ingles": "Site do projeto de ensino de inglês Inglês em Vergonha.",
   "work_curso": "Página do curso sobre placas NFC para avaliações.",
   "work_shot": "Site do projeto Shot Apoquetílico.",
   "work_greg": "Demonstração interativa para planejar um dia de passeio em São Paulo.",
   "work_tresor": "Projeto web para a perfumaria. O link abre o Linktree da marca.",
   "brand_links": "Abrir Linktree ↗",
-  "tour_demo": "Testar demonstração ↗"
+  "tour_demo": "Testar demonstração ↗",
+  "f_all": "Todos", "f_product": "Produtos", "f_site": "Sites",
+  "projects_desc": "Produtos e sites que eu desenhei, programei e publiquei de ponta a ponta com desenvolvimento assistido por IA, da ideia ao deploy, sempre com mensuração embutida.",
+  "role_k": "agora:",
+  "c_p": "Contratando para digital analytics, tracking, dados de marketing, IA aplicada ou pré-vendas? Estou disponível para vagas CLT/PJ e projetos de consultoria."
 });
 const EN = {};
 document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
@@ -698,6 +795,61 @@ document.addEventListener('click',e=>{
  const event=href.includes('.pdf')?'cv_download':href.startsWith('mailto:')?'contact_email_click':href.includes('wa.me')?'whatsapp_click':a.closest('#projects')?'project_click':a.closest('.hero-ctas')?'portfolio_cta_click':null;
  if(event)window.dataLayer.push({event,link_path:href.split('?')[0].startsWith('mailto:')?'email':href.split('?')[0]});
 });
+
+/* ===== v2: connected-dots network background ===== */
+(function(){
+  const c=document.getElementById('net'); if(!c||!c.getContext) return;
+  const x=c.getContext('2d'); const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,DPR,N=[],pk=[],mouse={x:-9e3,y:-9e3},run=true;
+  const LINK=150;
+  function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);
+    const n=Math.round(Math.min(110,Math.max(36,W*H/16000)));
+    while(N.length<n)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,r:Math.random()*1.4+.8,h:Math.random()<.12});
+    N.length=n;}
+  function step(){
+    x.clearRect(0,0,W,H);
+    const sy=scrollY*.04;
+    for(const p of N){ if(!still){p.x+=p.vx;p.y+=p.vy; if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20; if(p.y<-20)p.y=H+20; if(p.y>H+20)p.y=-20;}
+      const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy); if(d<120&&d>0){p.x+=dx/d*.6;p.y+=dy/d*.6;} }
+    for(let i=0;i<N.length;i++){const a=N[i];
+      for(let j=i+1;j<N.length;j++){const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<LINK){x.strokeStyle=`rgba(200,255,61,${(1-d/LINK)*.16})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+          if(!still&&pk.length<14&&Math.random()<.0009)pk.push({a,b,t:0});}}
+      const dm=Math.hypot(a.x-mouse.x,a.y-mouse.y);
+      if(dm<190){x.strokeStyle=`rgba(200,255,61,${(1-dm/190)*.35})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mouse.x,mouse.y);x.stroke();}
+    }
+    for(const p of N){x.fillStyle=p.h?'rgba(200,255,61,.9)':'rgba(170,185,200,.55)';x.beginPath();x.arc(p.x,p.y,p.h?p.r+.8:p.r,0,7);x.fill();}
+    // data packets travelling along links
+    pk=pk.filter(q=>q.t<=1&&Math.hypot(q.a.x-q.b.x,q.a.y-q.b.y)<LINK*1.2);
+    for(const q of pk){q.t+=.018;const px=q.a.x+(q.b.x-q.a.x)*q.t,py=q.a.y+(q.b.y-q.a.y)*q.t;
+      x.fillStyle='rgba(200,255,61,.95)';x.shadowColor='#C8FF3D';x.shadowBlur=10;x.beginPath();x.arc(px,py,2.1,0,7);x.fill();x.shadowBlur=0;}
+    if(run&&!still)requestAnimationFrame(step);
+  }
+  addEventListener('resize',()=>{size();if(still)step();});
+  addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
+  addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9e3;});
+  document.addEventListener('visibilitychange',()=>{const was=run;run=!document.hidden;if(run&&!was&&!still)requestAnimationFrame(step);});
+  size();step();
+})();
+
+/* ===== v2: typed role, project filter, card spotlight ===== */
+(function(){
+  const el=document.getElementById('typed'); const roles=['digital_analytics','tracking_engineer','ai_product_builder','pre_sales_consultant','growth_data'];
+  if(el&&!reduce){let r=0,i=roles[0].length,del=true;
+    (function t(){const w=roles[r];
+      if(del){i--;el.textContent=w.slice(0,i);if(i<=0){del=false;r=(r+1)%roles.length;}setTimeout(t,i<=0?300:38);}
+      else{const n=roles[r];i++;el.textContent=n.slice(0,i);if(i>=n.length){del=true;setTimeout(t,1900);}else setTimeout(t,70);}
+    })();}
+  const cards=[...document.querySelectorAll('.project-card')], cnt=document.querySelector('.pc-count');
+  document.querySelectorAll('.pc-filter button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.pc-filter button').forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',String(o===b));});
+    const f=b.dataset.f; let n=0;
+    cards.forEach(cd=>{const show=f==='all'||cd.dataset.cat===f||(f==='site'&&cd.dataset.cat==='demo');cd.hidden=!show;if(show){n++;cd.classList.add('in');}});
+    if(cnt)cnt.textContent='--'+(f==='all'?'count':'type='+f)+' '+n;
+    window.dataLayer&&window.dataLayer.push({event:'project_filter',filter:f});
+  }));
+  cards.forEach(cd=>cd.addEventListener('pointermove',e=>{const r=cd.getBoundingClientRect();cd.style.setProperty('--mx',(e.clientX-r.left)+'px');cd.style.setProperty('--my',(e.clientY-r.top)+'px');}));
+})();
 /* init */
 let saved = null; try { saved = localStorage.getItem('lang'); } catch(e){}
 const initial = saved || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en');
